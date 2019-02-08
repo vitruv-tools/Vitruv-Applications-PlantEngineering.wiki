@@ -27,8 +27,37 @@ For more information on the concept, please have a look at: Andreas Lang. “Eig
 
 # Implementation
 
-For the implementation of our concept, we used the VITRUVIUS framework and the [reactions language](https://github.com/vitruv-tools/Vitruv/wiki/The-Reactions-Language). 
-To use our implementation, you have to use the project tools.vitruv.applications.automationml and the project tools.vitruv.applications.automationml.utils. The first project contains the consistency preservation, the second one provides some routines, to simplify the implementation. These projects depend on the metamodels for CAEX, COLLADA and PLCopen and on an additional metamodel called AML-Aggregator. To use these metamodels in VITRUVIUS, you also have to use the VITRUVIUS domains for CAEX, COLLADA, PLCopen and AML-Aggregator.
+For the implementation of our concept, we used the VITRUVIUS framework and the reactions language. 
+
+## Getting Started
+
+To get started with the implementation, do the following steps:
+1. Open an Eclipse instance
+2. Install the following features of VITRUVIUS from the [update-site](https://vitruv-tools.github.io/updatesite/nightly) (help -> install new software):
+    * Core Framework
+    * Consistency Specification DSLs
+    * DSLs runtime
+3. Clone and import the [CAEX metamodel](https://github.com/kit-sdq/CAEXMetamodel3.0.git) (import -> git -> projects from git)
+4. Clone and import the [COLLADA metamodel](https://github.com/kit-sdq/AutomationML-Collada-Metamodel)
+5. Generate the editor code and the edit code for COLLADA (open the .genmodel file -> right click on the root element)
+6. Clone and import the [PLCopen metamodel](https://github.com/kit-sdq/PLCOpenMetamodel.git )
+7. Clone and import the [AML-Aggregator metamodel](https://github.com/kit-sdq/AutomationML-Aggregator-Metamodel)
+8. Clone and import the following [Domains](https://github.com/vitruv-tools/Vitruv-Domains) from the bundles folder:
+    * aml
+    * caex
+    * collada
+    * plcopen
+9. Run a new Eclipse instance (run -> run configurations)
+10. In the new instance, import the following projects of the [plant-engineering application](https://github.com/vitruv-tools/Vitruv-Applications-PlantEngineering): 
+    * tools.vitruv.applications.automationml
+    * tools.vitruv.applications.automationml.utils
+
+Please note: If you generate the model code for the COLLADA metamodel, you have to overwrite the class _ColladaPackageImpl_. Overwrite the attribute _PackageFilename_ with:
+`protected String packageFilename = "../../../../../model/collada.ecore";`
+
+## Details of the Implementation
+
+As mentioned before, you have to use the project tools.vitruv.applications.automationml and the project tools.vitruv.applications.automationml.utils. The first project contains the consistency preservation, the second one provides some routines, to simplify the implementation.
 
 The consistency preservation has a focus on CAEX, but also provides some reactions, to keep the main structure of a COLLADA or PLCopen model instance consistent. For CAEX, the implementation provides also consistency preservation of system class, role class and interface class libraries, of instance hierarchies and between prototypes and clones. In the reactions for consistency preservation of interface class and role class libraries, we also implemented a mechanism, that libraries and classes, which came along with AutomationML and contain the basic classes, cannot be changed. The handling of implicit references, you can see in almost all reactions, which are dealing with changes of references. 
 
