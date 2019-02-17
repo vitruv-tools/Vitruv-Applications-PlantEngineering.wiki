@@ -21,7 +21,7 @@ To deal with these characteristics, we implement a concept, where several inform
 
 To keep a model consistent, even if the user typed in a reference, which is not valid, we reject the change or create a new element. With this new element, the reference is not invalid any longer. To decide, if we should reject the change or create a new element, we use the type of the reference (for example: refinement of a description, reuse of a definition, …) and the reason, why the reference is invalid (for example: the reference is not well formed, the referenced object has the wrong type, the referenced object is not existing, …). For each combination of type of reference and reason for invalid reference we developed a rule, which decide, if the change should be rejected or if the user should be asked, if he wants to create a new element.
 
-The way to keep prototypes and clones in CAEX consistent, is similar: to decide, how strong the necessary congruence between prototype and clone should be, we use the type of the affected prototype, the type of the affected clone and the type of the changed attribute. When the user creates a new prototype or clone, or add a new attribute, he also decides, what the respective type of the element is. To store this user input, we mark the elements in the model. For each change, which has an impact on the consistency between prototype and clone, we developed a rule, dependent of these respective types. The rules decide, if a change should be propagated to the clone/prototype or not. If no decision could be made, the user get asked. 
+In CAEX SystemUnitClasses are prototypes and InternalElements are clones. The way to keep these prototypes and clones consistent, is similar to the other part of the concept: to decide, how strong the necessary congruence between prototype and clone should be, we use the type of the affected prototype, the type of the affected clone and the type of the changed attribute. When the user creates a new prototype or clone, or add a new attribute, he also decides, what the respective type of the element is. To store this user input, we mark the elements in the model. For each change, which has an impact on the consistency between prototype and clone, we developed a rule, dependent of these respective types. The rules decide, if a change should be propagated to the clone/prototype or not. If no decision could be made, the user get asked. 
 
 For more information on the concept, please have a look at: Andreas Lang. “Eigenschaftsbasierte Konsistenzerhaltung in AutomationML”. Masterarbeit. Karlsruher Institut für Technologie, 2019.
 
@@ -54,6 +54,15 @@ To get started with the implementation, do the following steps:
 
 Please note: If you generate the model code for the COLLADA metamodel, you have to overwrite the class _ColladaPackageImpl_. Overwrite the attribute _PackageFilename_ with:
 `protected String packageFilename = "../../../../../model/collada.ecore";`
+
+## Create models
+
+In the second Eclipse instance, create a new project, and then create example models as discribed below:
+
+* aggregator model: File/New/Other/Aml_aggregator model
+* caex model: File/New/Other/CAEX 3.0 model
+* collada model: File/New/Collada model
+* plcopen model: File/New/Other/Tc60201 model
 
 ## Details of the Implementation
 
